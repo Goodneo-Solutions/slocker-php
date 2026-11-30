@@ -1,3 +1,10 @@
+# 0.2.7
+
+## SDK
+
+### Every package
+- **Version 0.2.7**: released together with Superroute 9.51.20 for its own operator apps. The public packages behave as in 0.2.6.
+
 # 0.2.6
 
 ## SDK

@@ -14,7 +14,7 @@ Superroute SDK License — see [LICENSE](LICENSE) and [open.superroute.ca/develo
 
 | Package | Platform | Install |
 |---|---|---|
-| `superroute-slocker` (PyPI) | Python 3.9+ | `pip install superroute-slocker` |
+| `superroute-slocker` (PyPI) | Python 3.10+ | `pip install superroute-slocker` |
 | `superroute/slocker` (Packagist) | PHP 8.1+ | `composer require superroute/slocker` |
 | `ca.superroute:slocker` (Maven) | Java 11+ and Android | see [Java and Kotlin](#java-and-kotlin) |
 | `ca.superroute:slocker-android` (Maven) | Kotlin coroutines and OkHttp, for Android | see [Java and Kotlin](#java-and-kotlin) |
@@ -36,7 +36,7 @@ The customer side (built on [sApp](https://open.superroute.ca/developer/sapp), f
 | `ca.superroute:slocker-customer-kotlin` / `slocker-ui-android` (Maven) | Kotlin on the JVM and Android; Jetpack Compose kit | see [Java and Kotlin](#java-and-kotlin) |
 | `ca.superroute:slocker-customer` (Maven) | Java 17+ | see [Java and Kotlin](#java-and-kotlin) |
 | `Superroute.SLocker.Customer` / `.UI` / `.Wpf` / `.WinForms` (NuGet) | .NET 8; WPF and WinForms kits | `dotnet add package Superroute.SLocker.Customer` |
-| `superroute-slocker[customer]` (PyPI) | Python 3.9+, `import slocker.customer` | `pip install "superroute-slocker[customer]"` |
+| `superroute-slocker[customer]` (PyPI) | Python 3.10+, `import slocker.customer` | `pip install "superroute-slocker[customer]"` |
 | `superroute/slocker` with `superroute/sapp` (Packagist) | PHP 8.1+, `Superroute\SLocker\Customer` | `composer require superroute/slocker superroute/sapp` |
 | `github.com/Goodneo-Solutions/slocker-releases/go/customer` | Go 1.21+ | `go get github.com/Goodneo-Solutions/slocker-releases/go/customer` |
 
