@@ -286,6 +286,41 @@ final page = await sl.partnerLockerDeliveries(status: 'delivered', perPage: 50);
 Every client takes its own transport (for tests, proxies or an HTTP stack the app already has), a base URL (white-label
 API hosts and test environments), the retry count and the wait function.
 
+#### Post-quantum connections in Flutter apps
+
+In a Flutter app, give the client an `http.Client` on the platform's network stack — URLSession on iOS and macOS,
+Cronet on Android — which offers post-quantum key exchange (X25519MLKEM768); package:http's default client (dart:io)
+offers it only from Dart 3.14 (Flutter 3.50) on. This package stays pure Dart, so the app adds the two plugins
+(`cronet_http: ^1.10.2`, `cupertino_http: ^3.1.1`; Flutter 3.50.2 or later, Android `minSdk` 24) and makes the client:
+
+```dart
+import 'dart:io' show Platform;
+
+import 'package:cronet_http/cronet_http.dart';
+import 'package:cupertino_http/cupertino_http.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/io_client.dart';
+
+http.Client platformHttpClient() {
+  try {
+    if (Platform.isIOS || Platform.isMacOS) return CupertinoClient.defaultSessionConfiguration();
+    if (Platform.isAndroid) {
+      final engine = CronetEngine.build(cacheMode: CacheMode.disabled, enableHttp2: true, enableBrotli: true);
+      return CronetClient.fromCronetEngine(engine, closeEngine: true);
+    }
+  } catch (_) {} // no Google Play services / no Cronet
+  return IOClient(); // Windows, Linux, and any device without Cronet
+}
+```
+
+An app that also builds for the web keeps this function in a file imported only off the web
+(`import 'platform_http_io.dart' if (dart.library.js_interop) 'platform_http_web.dart';`, the web file returning
+`http.Client()`).
+
+Then pass it: `SLockerClient(…, transport: httpTransport(client: platformHttpClient()))` for the delivery side,
+`SLocker.customer(…, httpClient: platformHttpClient())` for the customer side (over an sApp client the app already has,
+that client's own `httpClient` is used).
+
 ## Customer side
 
 Apps made for a service provider's customers — on the Open Platform's partner app surface

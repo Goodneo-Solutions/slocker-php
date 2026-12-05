@@ -1,3 +1,19 @@
+# 0.2.8
+
+## SDK
+
+### Dart and Flutter
+- **Flutter 3.50.2**: the Flutter packages are built and tested on Flutter 3.50.2 (Dart 3.14.2) and now require it. The Dart packages themselves are unchanged and keep their Dart requirement.
+- **Post-quantum key exchange**: on Dart 3.14, connections made by Dart's own network stack use post-quantum key exchange with servers that offer it.
+
+### Every other package
+- **Version 0.2.8**: the packages for the other languages behave as in 0.2.7.
+
+## UI kits
+
+### Flutter
+- **Flutter 3.50.2**: the Flutter UI kit requires Flutter 3.50.2 (Dart 3.14.2) or later, and the sApp Flutter UI kit 0.2.7 or later.
+
 # 0.2.7
 
 ## SDK
