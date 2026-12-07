@@ -1,3 +1,13 @@
+# 0.2.9
+
+## SDK
+
+### Customer side
+- **Start a stored-luggage rental at the cabinet**: read the compartment sizes a cabinet offers for storage and start a rental at the cabinet from the app (`platformAppLockerStorageCabinetSizes`, `platformAppLockerStorageStart`), in every language.
+
+### Every other package
+- **Version 0.2.9**: the carrier side and the UI kits behave as in 0.2.8.
+
 # 0.2.8
 
 ## SDK

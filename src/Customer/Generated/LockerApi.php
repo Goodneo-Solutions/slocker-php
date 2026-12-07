@@ -46,6 +46,7 @@ final class LockerApi
             'platformAppLockerShopOrders' => new Operation('GET', '/app/v1/locker-shop/orders', 'token', ['scope', 'page', 'per_page'], null),
             'platformAppLockerShopRecordInterest' => new Operation('POST', '/app/v1/locker-shop/interest', 'token', [], 'json'),
             'platformAppLockerShopRefundRequest' => new Operation('POST', '/app/v1/locker-shop/orders/{id}/refund-request', 'token', [], null),
+            'platformAppLockerStorageCabinetSizes' => new Operation('GET', '/app/v1/locker-storage/cabinet-sizes', 'token', ['code'], null),
             'platformAppLockerStorageClaim' => new Operation('POST', '/app/v1/locker-storage/rentals/claim', 'token', [], 'json'),
             'platformAppLockerStorageDelivery' => new Operation('POST', '/app/v1/locker-storage/rentals/{id}/delivery', 'token', [], 'json'),
             'platformAppLockerStorageKeep' => new Operation('POST', '/app/v1/locker-storage/rentals/{id}/keep', 'token', [], null),
@@ -57,6 +58,7 @@ final class LockerApi
             'platformAppLockerStorageResendCode' => new Operation('POST', '/app/v1/locker-storage/rentals/{id}/resend-code', 'token', [], null),
             'platformAppLockerStorageReturnTime' => new Operation('POST', '/app/v1/locker-storage/rentals/{id}/return-time', 'token', [], 'json'),
             'platformAppLockerStorageShipment' => new Operation('POST', '/app/v1/locker-storage/rentals/{id}/shipment', 'token', [], 'json'),
+            'platformAppLockerStorageStart' => new Operation('POST', '/app/v1/locker-storage/rentals/start', 'token', [], 'json'),
             'platformAppPickup' => new Operation('GET', '/app/v1/pickups/{deliveryId}', 'token', [], null),
             'platformAppPickupPreferences' => new Operation('GET', '/app/v1/pickups/preferences', 'token', [], null),
             'platformAppPickups' => new Operation('GET', '/app/v1/pickups', 'token', ['status', 'per_page', 'page'], null),
@@ -201,6 +203,12 @@ final class LockerApi
         return ($this->call)(self::operations()['platformAppLockerShopRefundRequest'], ['id' => $id, 'extraQuery' => $extraQuery], null, []);
     }
 
+    /** GET /app/v1/locker-storage/cabinet-sizes — Free compartment sizes at a cabinet */
+    public function platformAppLockerStorageCabinetSizes(string $code, ?array $extraQuery = null): mixed
+    {
+        return ($this->call)(self::operations()['platformAppLockerStorageCabinetSizes'], ['code' => $code, 'extraQuery' => $extraQuery], null, []);
+    }
+
     /** POST /app/v1/locker-storage/rentals/claim — Add a stored bag by its code */
     public function platformAppLockerStorageClaim(array $body, ?array $extraQuery = null): mixed
     {
@@ -265,6 +273,12 @@ final class LockerApi
     public function platformAppLockerStorageShipment(int $id, array $body, ?array $extraQuery = null): mixed
     {
         return ($this->call)(self::operations()['platformAppLockerStorageShipment'], ['id' => $id, 'extraQuery' => $extraQuery], $body, []);
+    }
+
+    /** POST /app/v1/locker-storage/rentals/start — Start stored luggage at a cabinet */
+    public function platformAppLockerStorageStart(array $body, ?array $extraQuery = null): mixed
+    {
+        return ($this->call)(self::operations()['platformAppLockerStorageStart'], ['extraQuery' => $extraQuery], $body, []);
     }
 
     /** GET /app/v1/pickups/{deliveryId} — Show a customer locker pickup */
